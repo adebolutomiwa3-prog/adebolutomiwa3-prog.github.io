@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="monetag" content="f6396868151e57acadec16c6de3500b0" />
+  <title>Video Watch & Earn Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f0c;
+      --card: #151c17;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --success: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .stats {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Top Banner Ad Slot */
+    .ad-banner {
+      width: 100%;
+      min-height: 60px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      overflow: hidden;
+    }
+
+    /* Main Video Ad Stage */
+    .video-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060907;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Placeholder before video ad loads */
+    .video-placeholder {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 6px;
+      background: #060907;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 1s linear;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-claim {
+      background: var(--success);
+      color: #06281e;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 12px;
+    }
+  </style>
+
+  <!-- =========================================================
+       1. PASTE POPUNDER / SOCIAL BAR / IN-PAGE PUSH SCRIPT HERE
+       (From Monetag, Adsterra, or HilltopAds)
+  ========================================================== -->
+
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">VidStream Portal</div>
+      <div class="stats">Points: <span id="points">0</span></div>
+    </header>
+
+    <!-- =========================================================
+         2. TOP DISPLAY BANNER AD SLOT (320x50 or Responsive)
+    ========================================================== -->
+    <div class="ad-banner" id="top-banner-ad">
+      <!-- Paste Top Banner Ad Code Here -->
+      <span>Top Display Ad Space</span>
+    </div>
+
+    <!-- Main Video Ad Container -->
+    <div class="video-card">
+      <div class="video-wrapper" id="video-ad-container">
+        <!-- =========================================================
+             3. PASTE YOUR OUTSTREAM / IN-STREAM VIDEO AD SCRIPT HERE
+             (Or VAST/VPAID Player Tag)
+        ========================================================== -->
+        <div class="video-placeholder" id="video-placeholder">
+          Click <strong>"Start Video Ad"</strong> below to load the sponsor video.
+        </div>
+      </div>
+
+      <div class="timer-bar">
+        <div class="timer-fill" id="timer-fill"></div>
+      </div>
+
+      <div class="status-row">
+        <span id="status-text">Ready to watch</span>
+        <span id="countdown-text">15s</span>
+      </div>
+
+      <button id="start-btn" class="btn-primary" onclick="startVideoSession()">
+        Start Video Ad
+      </button>
+
+      <!-- Optional: Attach your Direct Link / Smartlink to the Claim button -->
+      <button id="claim-btn" class="btn-claim" onclick="claimReward()">
+        Claim +10 Points & Next Video
+      </button>
+    </div>
+
+    <!-- =========================================================
+         4. BOTTOM DISPLAY / NATIVE AD SLOT (300x250)
+    ========================================================== -->
+    <div class="ad-banner" style="min-height: 250px;" id="bottom-native-ad">
+      <!-- Paste 300x250 Display or Native Banner Code Here -->
+      <span>300x250 Display / Native Ad Space</span>
+    </div>
+
+    <footer>
+      Keep this tab open until the timer completes to credit your view.
+    </footer>
+  </div>
+
+  <script>
+    // Configuration
+    const WATCH_DURATION = 15; // Seconds user must stay on the video
+    const POINTS_PER_VIEW = 10;
+    const DIRECT_LINK_URL = ""; // Optional: Paste your Direct Link URL here to open on Claim
+
+    // Load saved points
+    let points = parseInt(localStorage.getItem("vid_points") || "0", 10);
+    document.getElementById("points").textContent = points;
+
+    let timerInterval = null;
+
+    function startVideoSession() {
+      const startBtn = document.getElementById("start-btn");
+      const claimBtn = document.getElementById("claim-btn");
+      const statusText = document.getElementById("status-text");
+      const countdownText = document.getElementById("countdown-text");
+      const timerFill = document.getElementById("timer-fill");
+      const placeholder = document.getElementById("video-placeholder");
+
+      startBtn.disabled = true;
+      startBtn.textContent = "Playing Sponsor Video...";
+      claimBtn.style.display = "none";
+      statusText.textContent = "Watching video...";
+
+      if (placeholder) {
+        placeholder.innerHTML = "Sponsor video active — keep screen visible";
+      }
+
+      // If using a programmatic Rewarded Video SDK (e.g., Monetag), trigger it here:
+      // if (typeof show_XXXXXXX === 'function') { show_XXXXXXX(); }
+
+      let timeLeft = WATCH_DURATION;
+      countdownText.textContent = `${timeLeft}s`;
+      timerFill.style.width = "0%";
+
+      timerInterval = setInterval(() => {
+        // Pause timer if user switches tabs so ad viewability stays high
+        if (document.hidden) {
+          statusText.textContent = "Paused (Return to tab)";
+          return;
+        }
+
+        statusText.textContent = "Watching video...";
+        timeLeft--;
+        countdownText.textContent = `${timeLeft}s`;
+
+        const progress = ((WATCH_DURATION - timeLeft) / WATCH_DURATION) * 100;
+        timerFill.style.width = `${progress}%`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          statusText.textContent = "Completed!";
+          startBtn.style.display = "none";
+          claimBtn.style.display = "block";
+        }
+      }, 1000);
+    }
+
+    function claimReward() {
+      // 1. Add points
+      points += POINTS_PER_VIEW;
+      localStorage.setItem("vid_points", points);
+      document.getElementById("points").textContent = points;
+
+      // 2. Optional: Trigger Direct Link on claim click for hybrid revenue
+      if (DIRECT_LINK_URL) {
+        window.open(DIRECT_LINK_URL, "_blank");
+      }
+
+      // 3. Reset UI for the next video ad
+      const startBtn = document.getElementById("start-btn");
+      const claimBtn = document.getElementById("claim-btn");
+      const timerFill = document.getElementById("timer-fill");
+
+      claimBtn.style.display = "none";
+      startBtn.style.display = "block";
+      startBtn.disabled = false;
+      startBtn.textContent = "Watch Next Video Ad";
+      timerFill.style.width = "0%";
+      document.getElementById("status-text").textContent = "Ready for next video";
+      document.getElementById("countdown-text").textContent = `${WATCH_DURATION}s`;
+    }
+  </script>
+</body>
+</html>
